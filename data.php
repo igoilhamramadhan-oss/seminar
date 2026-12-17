@@ -14,37 +14,6 @@ $jumlah_user = mysqli_num_rows($hasil);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pendaftaran Seminar</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-
-        h1 {
-            color: #778cb1;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-
-        a {
-            text-decoration: none;
-            color: #1f3864;
-        }
-    </style>
 </head>
 <body>
     <h1>Pendaftaran Seminar</h1>
@@ -56,7 +25,7 @@ $jumlah_user = mysqli_num_rows($hasil);
     <table>
         <tr>
             <th>
-                Seminar
+                Daftar Seminar
             </th>
             <th>
                 NIM
