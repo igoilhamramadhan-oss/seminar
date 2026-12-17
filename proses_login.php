@@ -3,7 +3,7 @@
 session_start();
 
 if(isset($_SESSION['id_user'])) {
-    header("Location: data.php");
+    header("Location: form.php");
     exit;
 }
 
@@ -34,7 +34,7 @@ if($user && password_verify($password, $user['password'])) {
     $_SESSION['username']       = $user['username'];
     $_SESSION['nama_lengkap']   = $user['nama_lengkap'];
 
-    header("Location: data.php");
+    header("Location: form.php");
     exit;
 }
 
