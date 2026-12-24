@@ -1,43 +1,53 @@
 <?php
-
 session_start();
 
-if(isset($_SESSION['id_user'])) {
-    header("Location: form.php");
+require_once "config/koneksi.php";
+
+if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+    header("Location:login.php");
     exit;
 }
 
-require_once 'koneksi.php';
+$username   = isset($_POST['username'])  ? trim($_POST['username'])   : "";
+$password   = isset($_POST['password'])  ? $_POST['password']         : "";
 
-if($_SERVER['REQUEST_METHOD'] != "POST"){
+if(empty($username) || $password === ""){
+    $_SESSION['login_error'] = "Username dan password wajib diisi.";
     header("Location: login.php");
     exit;
 }
 
-$username = trim($_POST['username']     ?? "");
-$password = $_POST['password']          ?? "";
+$sql = "SELECT id_user, nama_lengkap, username, password, role FROM users WHERE username = ?";
+$stmt = mysqli_prepare($koneksi, $sql);
 
-$query = "SELECT id_user, username, password, nama_lengkap FROM users WHERE username = ?";
-$stmt = mysqli_prepare($koneksi, $query);
 mysqli_stmt_bind_param($stmt, 's', $username);
 mysqli_stmt_execute($stmt);
 
-$result = mysqli_stmt_get_result($stmt);
-$user = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
+$hasil = mysqli_stmt_get_result($stmt);
+$user = mysqli_fetch_assoc($hasil);
 
+mysqli_stmt_close($stmt);
+mysqli_close($koneksi);
+
+// cek
 if($user && password_verify($password, $user['password'])) {
-    // cegah session fixation
+    // menghindari session fixation
     session_regenerate_id(true);
 
-    $_SESSION['id_user']        = $user['id_user'];
-    $_SESSION['username']       = $user['username'];
+    $_SESSION['user_id']        = $user['user_id'];
     $_SESSION['nama_lengkap']   = $user['nama_lengkap'];
+    $_SESSION['username']       = $user['username'];
+    $_SESSION['role']           = $user['role'];
 
-    header("Location: form.php");
+    // arahkan sesuai role
+    if($user['role'] === 'admin'){
+        header("Location: admin/data.php");
+    } else {
+        header("Location: index.php");
+    }
+    exit;
+} else {
+    $_SESSION['login_error'] = "Username dan password salah.";
+    header("Location: login.php");
     exit;
 }
-
-$_SESSION['login_error'] = "Username atau password salah";
-header("Location: login.php");
-exit;
