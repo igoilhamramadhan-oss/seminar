@@ -1,92 +1,173 @@
+/* Global style */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  box-sizing: border-box;
 }
 
 body {
-  background-color: #f4f6f9;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: white;
   color: black;
+  line-height: 1.6;
 }
 
-@media (max-width: 480px) {
-  .login-card {
-    padding: 24px 16px;
-  }
+a {
+  color: #1f3864;
+  text-decoration: none;
 }
 
-/* LOGIN */
-.login {
+a:hover {
+  text-decoration: underline;
+}
+
+/* Login, registrasi */
+.halaman-tengah {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  padding: 16px;
+  padding: 24px 16px;
 }
 
-.login-card {
-  background-color: #ffffff;
+.kotak-form {
   width: 100%;
-  max-width: 400px;
-  padding: 32px 24px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px grey;
+  max-width: 440px;
+  background-color: white;
+  padding: 30px 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px black;
+  border: 1px solid #e3e7ed;
 }
 
-.login-card h1 {
-  font-size: 22px;
-  text-align: center;
-  margin-bottom: 6px;
-  color: black;
-}
-
-.subtitle {
-  font-size: 14px;
-  text-align: center;
-  color: grey;
+.kotak-konten {
+  background-color: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px black;
+  border: 1px solid #e3e7ed;
   margin-bottom: 24px;
 }
 
-.form_group {
+.kepala-form {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.logo-pnc {
+  width: 140px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.judul {
+  font-size: 24px;
+  color: #1f3864;
+  margin-bottom: 6px;
+}
+
+.judul-gagal {
+  color: #b71c1c;
+}
+
+.subjudul {
+  font-size: 14px;
+  color: grey;
+}
+
+/* form & input */
+.grup-input {
   margin-bottom: 16px;
 }
 
-.form_group label {
+.label-input {
   display: block;
   font-size: 14px;
+  font-weight: bold;
   margin-bottom: 6px;
-  color: rgb(60, 58, 58);
+  color: #333333;
 }
 
-.form_group input {
+.input-teks{
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid blue;
+  font-size: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  border: 1px solid #cccccc;
   border-radius: 6px;
-  font-size: 14px;
+  background-color: white;
 }
 
-.form_login button {
-  width: 100%;
-  padding: 11px;
-  background-color: blue;
-  color: #ffffff;
-  border: none;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
+.input-teks:focus {
+  outline: none;
+  border-color: #1f3864;
 }
 
-.daftarMasuk {
+.tautan-bawah {
   text-align: center;
-  margin-top: 16px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555555;
+}
+
+.tautan-bawah p {
+  margin-bottom: 6px;
+}
+
+/* tombol */
+.tombol-utama {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tombol-utama {
+  width: 100%;
+  background-color: #1f3864;
+  color: white;
+  margin-top: 6px;
+}
+
+.tombol-utama:hover {
+  background-color: #162849;
+  text-decoration: none;
+}
+
+.tombol-utama.lebar-otomatis {
+  width: auto;
+  margin-top: 0;
+}
+
+/* pesan */
+.pesan-sukses {
+  background-color: #e6f4ea;
+  color: #1e7e34;
+  border: 1px solid #b7dfc1;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
   font-size: 14px;
 }
 
-.daftarMasuk a {
-  color: blue;
-  text-decoration: none;
-  font-weight: bold;
+.pesan-gagal {
+  background-color: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c2c0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* responsif */
+@media (max-width: 480px) {
+  .kotak-form {
+    padding: 22px 18px;
+  }
 }
