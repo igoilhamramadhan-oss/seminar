@@ -1,113 +1,89 @@
 <?php
 session_start();
 require_once "koneksi.php";
-require_once "auth.php";
+require_once "auth_admin.php";
 
-$sql = "SELECT * FROM users";
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+
+$sql = "SELECT * FROM seminar ORDER BY id_seminar DESC";
 $hasil = mysqli_query($koneksi, $sql);
-$jumlah_user = mysqli_num_rows($hasil);
+$jumlah = mysqli_num_rows($hasil);
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pendaftaran Seminar</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-
-        h1 {
-            color: #778cb1;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #f2f2f2;
-        }
-
-        a {
-            text-decoration: none;
-            color: #1f3864;
-        }
-    </style>
+    <title>Data Seminar</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Pendaftaran Seminar</h1>
-    <a href="form.php">Daftar Sekarang</a>
-    <form action="logout.php" method="post" style="display: inline;"
-        onsubmit="return confirm('Apakah Anda yakin ingin logout?')">
-        <button type="submit">Logout</button>
-    </form>
-    <table>
-        <tr>
-            <th>
-                Seminar
-            </th>
-            <th>
-                NIM
-            </th>
-            <th>
-                Nama Lengkap
-            </th>
-            <th>
-                Prodi
-            </th>
-            <th>
-                Email
-            </th>
-            <th>
-                Nomor HP
-            </th>
-        </tr>
-        <?php
-        $no++;
-        while ($baris = mysqli_fetch_assoc($hasil)) { ?>
-            <tr>
-                <td>
-                    <?php echo $baris['judul_seminar']; ?>
-                </td>
-                <td>
-                    <?php echo $baris['nim']; ?>
-                </td>
-                <td>
-                    <?php echo $baris['nama_lengkap']; ?>
-                </td>
-                <td>
-                    <?php echo $baris['prodi']; ?>
-                </td>
-                <td>
-                    <?php echo $baris['email']; ?>
-                </td>
-                <td>
-                    <?php echo $baris['nomor_hp']; ?>
-                </td>
-                <td>
-                    <a href="edit.php.php?id=<?= $baris ['id']; ?>">Edit</a>
-                    <form action="hapus.php" method="post" style="display: inline;"
-                        onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
-                    <input type="hidden" name="id" value="<?= $baris['id'] ?>">
-                    <button type="submit">Hapus</button>
-                    </form>
-                </td>
-            </tr>
+    <main class="isi">
+        <h1>Data Seminar</h1>
+        <a href="tambah_seminar.php">Tambah Seminar</a> 
+        <a href="transaksi_admin.php">Lihat Transaksi</a>
+        <form class="inline" action="logout.php" method="post"
+            onsubmit="return confirm('Apakah Anda yakin ingin logout?');">
+            <button type="submit">Logout</button>
+        </form>
+        <?php if ($status === "tambah_sukses") { ?>
+            <p class="sukses">Data berhasil ditambahkan</p>
+        <?php } elseif ($status === "edit_sukses") { ?>
+            <p class="sukses">Data berhasil diubah</p>
+        <?php } elseif ($status === "hapus_sukses") { ?>
+            <p class="sukses">Data berhasil dihapus</p>
+        <?php } elseif ($status === "ada_transaksi") { ?>
+            <p class="gagal">Data tidak bisa dihapus karena sudah ada peserta</p>
+        <?php } elseif ($status === "tidak_ditemukan") { ?>
+            <p class="gagal">Data tidak ditemukan</p>
         <?php } ?>
-    </table>
-    <?php mysqli_free_result($hasil); ?>
-    <button><a href="form.php">Kembali</a></button>
+
+        <?php if ($jumlah === 0) { ?>
+            <p>Belum ada data seminar</p>
+        <?php } else { ?>
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Poster</th>
+                    <th>Judul</th>
+                    <th>Pemateri</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Lokasi</th>
+                    <th>Kuota</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+                <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+                <tr>
+                    <td><?php echo $no++; ?></td>
+                    <td><img class="poster-kecil" src="poster_design.png" alt="Poster"></td>
+                    <td><?php echo htmlspecialchars($baris["judul"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["pemateri"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["tanggal"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["waktu"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["lokasi"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["kuota"]); ?></td>
+                    <td>
+                        <?php if ($baris["harga"] == 0) { ?>
+                            Gratis
+                        <?php } else { ?>
+                            Rp <?php echo htmlspecialchars($baris["harga"]); ?>
+                        <?php } ?>
+                    </td>
+                    <td>
+                        <a href="edit_seminar.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Edit</a>
+                        <form class="inline" action="hapus_seminar.php" method="post"
+                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                            <input type="hidden" name="id_seminar" value="<?php echo (int) $baris["id_seminar"]; ?>">
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                <?php } ?>
+            </table>
+        <?php } ?>
+        <?php mysqli_free_result($hasil); ?>
+    </main>
 </body>
 </html>
