@@ -1,46 +1,34 @@
 <?php
-/*
-Nama  : Asmoro Nur Husein
-NIM   : 250302004
-Kelas : TI-2A
-*/
-
-require_once "auth.php";
 require_once "config/koneksi.php";
+require_once "auth.php";
+wajib_login();
 
-$id_seminar = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM seminar WHERE id_seminar = ?");
-mysqli_stmt_bind_param($stmt, "i", $id_seminar);
-mysqli_stmt_execute($stmt);
-$seminar = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-mysqli_stmt_close($stmt);
-
-if (!$seminar) {
-    header("Location: index.php");
-    exit;
-}
+$seminar = mysqli_query($koneksi, "SELECT id, judul, harga, kuota FROM seminar WHERE kuota > 0");
+$pilih = (int)($_GET['id'] ?? 0);
 ?>
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Transaksi Seminar</title>
-    <link rel="stylesheet" href="style/style.css">
-</head>
+<head><meta charset="UTF-8"><title>Transaksi</title><link rel="stylesheet" href="style/style.css"></head>
 <body>
-    <div class="container">
-        <h2>Pendaftaran Seminar</h2>
-        <p><strong>Judul:</strong> <?= htmlspecialchars($seminar['judul']); ?></p>
-        <p><strong>Harga:</strong> Rp <?= number_format($seminar['harga'], 0, ',', '.'); ?></p>
-        <p><strong>Kuota:</strong> <?= (int) $seminar['kuota']; ?></p>
-
-        <form action="proses_transaksi.php" method="POST">
-            <input type="hidden" name="id_seminar" value="<?= (int) $seminar['id_seminar']; ?>">
-            <label>Jumlah Tiket</label>
-            <input type="number" name="jumlah" min="1" max="<?= (int) $seminar['kuota']; ?>" value="1" required>
-            <button type="submit">Daftar & Proses</button>
-        </form>
-    </div>
+<main class="halaman-tengah"><section class="kotak-form">
+    <form action="proses_transaksi.php" method="post">
+        <div class="grup-input">
+            <label class="label-input">Seminar</label>
+            <select name="seminar_id" class="input-teks" required>
+                <?php while ($s = mysqli_fetch_assoc($seminar)): ?>
+                    <option value="<?= $s['id'] ?>" <?= $s['id'] == $pilih ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($s['judul']) ?> - Rp<?= number_format($s['harga'], 0, ',', '.') ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+        <div class="grup-input">
+            <label class="label-input">Jumlah</label>
+            <input type="number" name="jumlah" value="1" min="1" class="input-teks" required>
+        </div>
+        <button type="submit" class="tombol-utama">Pesan</button>
+    </form>
+    <div class="tautan-bawah"><a href="index.php">&larrhk; Kembali</a></div>
+</section></main>
 </body>
 </html>
