@@ -34,7 +34,7 @@ if($user && password_verify($password, $user['password'])) {
     // menghindari session fixation
     session_regenerate_id(true);
 
-    $_SESSION['user_id']        = $user['user_id'];
+    $_SESSION['id_user']        = $user['id_user'];
     $_SESSION['nama_lengkap']   = $user['nama_lengkap'];
     $_SESSION['username']       = $user['username'];
     $_SESSION['role']           = $user['role'];

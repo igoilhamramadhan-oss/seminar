@@ -2,7 +2,7 @@
 session_start();
 
 // klo dh login, arahin sesuai role masing2
-if(isset($_SESSION['user_id'])) {
+if(isset($_SESSION['id_user'])) {
     if(isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
         header("Location: admin/data.php");
     } else {
