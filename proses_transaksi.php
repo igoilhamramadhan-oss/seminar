@@ -8,39 +8,54 @@ Kelas : TI-2A
 require_once "auth.php";
 require_once "config/koneksi.php";
 
-$id_seminar = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM seminar WHERE id_seminar = ?");
-mysqli_stmt_bind_param($stmt, "i", $id_seminar);
-mysqli_stmt_execute($stmt);
-$seminar = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-mysqli_stmt_close($stmt);
-
-if (!$seminar) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php");
     exit;
 }
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Transaksi Seminar</title>
-    <link rel="stylesheet" href="style/style.css">
-</head>
-<body>
-    <div class="container">
-        <h2>Pendaftaran Seminar</h2>
-        <p><strong>Judul:</strong> <?= htmlspecialchars($seminar['judul']); ?></p>
-        <p><strong>Harga:</strong> Rp <?= number_format($seminar['harga'], 0, ',', '.'); ?></p>
-        <p><strong>Kuota:</strong> <?= (int) $seminar['kuota']; ?></p>
 
-        <form action="proses_transaksi.php" method="POST">
-            <input type="hidden" name="id_seminar" value="<?= (int) $seminar['id_seminar']; ?>">
-            <label>Jumlah Tiket</label>
-            <input type="number" name="jumlah" min="1" max="<?= (int) $seminar['kuota']; ?>" value="1" required>
-            <button type="submit">Daftar & Proses</button>
-        </form>
-    </div>
-</body>
-</html>
+$id_user    = (int) $_SESSION['id_user'];
+$id_seminar = isset($_POST['id_seminar']) ? (int) $_POST['id_seminar'] : 0;
+$jumlah     = isset($_POST['jumlah']) ? (int) $_POST['jumlah'] : 0;
+
+if ($id_seminar <= 0 || $jumlah <= 0) {
+    header("Location: transaksi.php?id=" . $id_seminar);
+    exit;
+}
+
+mysqli_begin_transaction($koneksi);
+
+try {
+    $stmt = mysqli_prepare($koneksi, "SELECT harga, kuota FROM seminar WHERE id_seminar = ? FOR UPDATE");
+    mysqli_stmt_bind_param($stmt, "i", $id_seminar);
+    mysqli_stmt_execute($stmt);
+    $seminar = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    mysqli_stmt_close($stmt);
+
+    if (!$seminar || (int) $seminar['kuota'] < $jumlah) {
+        throw new Exception("Kuota tidak cukup.");
+    }
+
+    $total = (int) $seminar['harga'] * $jumlah;
+
+    $stmtIns = mysqli_prepare(
+        $koneksi,
+        "INSERT INTO transaksi (id_user, id_seminar, jumlah, total_harga, status) VALUES (?, ?, ?, ?, 'pending')"
+    );
+    mysqli_stmt_bind_param($stmtIns, "iiii", $id_user, $id_seminar, $jumlah, $total);
+    mysqli_stmt_execute($stmtIns);
+    $id_transaksi = mysqli_insert_id($koneksi);
+    mysqli_stmt_close($stmtIns);
+
+    $stmtUpd = mysqli_prepare($koneksi, "UPDATE seminar SET kuota = kuota - ? WHERE id_seminar = ?");
+    mysqli_stmt_bind_param($stmtUpd, "ii", $jumlah, $id_seminar);
+    mysqli_stmt_execute($stmtUpd);
+    mysqli_stmt_close($stmtUpd);
+
+    mysqli_commit($koneksi);
+    header("Location: detail_transaksi.php?id=" . $id_transaksi);
+    exit;
+} catch (Throwable $e) {
+    mysqli_rollback($koneksi);
+    header("Location: transaksi.php?id=" . $id_seminar);
+    exit;
+}
