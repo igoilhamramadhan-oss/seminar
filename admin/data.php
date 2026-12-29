@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "koneksi.php";
+require_once "../config/koneksi.php";
 require_once "auth_admin.php";
 
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
@@ -15,27 +15,27 @@ $jumlah = mysqli_num_rows($hasil);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Seminar</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style/style.css">
 </head>
 <body>
     <main class="isi">
         <h1>Data Seminar</h1>
         <a href="tambah_seminar.php">Tambah Seminar</a> 
         <a href="transaksi_admin.php">Lihat Transaksi</a>
-        <form class="inline" action="logout.php" method="post"
+        <form class="inline" action="../logout.php" method="post"
             onsubmit="return confirm('Apakah Anda yakin ingin logout?');">
             <button type="submit">Logout</button>
         </form>
         <?php if ($status === "tambah_sukses") { ?>
-            <p class="sukses">Data berhasil ditambahkan</p>
+            <p class="pesan-sukses">Data berhasil ditambahkan</p>
         <?php } elseif ($status === "edit_sukses") { ?>
-            <p class="sukses">Data berhasil diubah</p>
+            <p class="pesan-sukses">Data berhasil diubah</p>
         <?php } elseif ($status === "hapus_sukses") { ?>
-            <p class="sukses">Data berhasil dihapus</p>
+            <p class="pesan-sukses">Data berhasil dihapus</p>
         <?php } elseif ($status === "ada_transaksi") { ?>
-            <p class="gagal">Data tidak bisa dihapus karena sudah ada peserta</p>
+            <p class="pesan-gagal">Data tidak bisa dihapus karena sudah ada peserta</p>
         <?php } elseif ($status === "tidak_ditemukan") { ?>
-            <p class="gagal">Data tidak ditemukan</p>
+            <p class="pesan-gagal">Data tidak ditemukan</p>
         <?php } ?>
 
         <?php if ($jumlah === 0) { ?>
@@ -57,7 +57,7 @@ $jumlah = mysqli_num_rows($hasil);
                 <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
                 <tr>
                     <td><?php echo $no++; ?></td>
-                    <td><img class="poster-kecil" src="poster_design.png" alt="Poster"></td>
+                    <td><img class="poster" src="../img/poster_design.png" alt="Poster"></td>
                     <td><?php echo htmlspecialchars($baris["judul"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["pemateri"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["tanggal"]); ?></td>
