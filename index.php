@@ -3,9 +3,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-require_once "koneksi.php";
+require_once "config/koneksi.php";
 
-$role = isset($_SESSION['role']) ? $_SESSION["role"] : "";
+$role = isset($_SESSION["role"]) ? $_SESSION["role"] : "";
 $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
 $filter = isset($_GET["filter"]) ? $_GET["filter"] : "semua";
 
@@ -25,9 +25,9 @@ $hasil = mysqli_stmt_get_result($stmt);
 </head>
 <body>
     <header>
-        <h1>Informasi Seminar</h1>
         <div>
-            <img src="logo_pnc.png" alt="Logo Kampus"
+            <img src="img/logo_pnc.png" alt="Logo Kampus">
+            <h1>Informasi Seminar</h1>
         </div>
         <nav>
             <?php if (!isset($_SESSION["user_id"])) { ?>
@@ -53,7 +53,7 @@ $hasil = mysqli_stmt_get_result($stmt);
         <form action="index.php" method="get">
             <input type="search" name="cari" placeholder="Cari judul seminar" value="<?php echo htmlspecialchars($cari); ?>">
             <select name="filter">
-                <?php foreach (array("semua", "gratis", "berbayar") as $pilihan) { ?>
+                <?php foreach ($daftar_filter as $pilihan) { ?>
                     <?php if ($filter === $pilihan) { ?>
                         <option value="<?php echo $pilihan; ?>" selected><?php echo $pilihan; ?></option>
                     <?php } else { ?>
@@ -78,7 +78,7 @@ $hasil = mysqli_stmt_get_result($stmt);
                     $jumlah++;
             ?>
             <article>
-                <img src="poster_design.png" alt="Poster seminar">
+                <img src="img/poster_design.png" alt="Poster seminar">
                 <h2><?php echo htmlspecialchars($baris["judul"]); ?></h2>
                 <p><?php echo htmlspecialchars($baris["deskripsi"]); ?></p>
                 <p>Pemateri: <?php echo htmlspecialchars($baris["pemateri"]); ?></p>
