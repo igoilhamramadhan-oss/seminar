@@ -21,6 +21,10 @@ a:hover {
   text-decoration: underline;
 }
 
+.isi { padding: 24px 32px; }
+h1 { color: #1f3864; margin-bottom: 16px; }
+p { margin: 8px 0; }
+
 /* Login, registrasi */
 .halaman-tengah {
   min-height: 100vh;
