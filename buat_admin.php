@@ -41,10 +41,14 @@
 //             if (mysqli_stmt_execute($stmt)) {
 //                 echo "User " . htmlspecialchars($username) . " berhasil dibuat.";
 //             } else {
-//                 echo "Gagal " . htmlspecialchars(mysqli_stmt_error($stmt));
+//                 echo "Gagal membuat user " . htmlspecialchars(mysqli_stmt_error($stmt));
 //             }
 //             mysqli_stmt_close($stmt);
+//         } else {
+//                 echo "Gagal menambah user ". htmlspecialchars(mysqli_error($koneksi));
 //         }
 //     }
+// } else {
+//         echo "Gagal cek user " . htmlspecialchars(mysqli_error($koneksi));
 // }
 // mysqli_close($koneksi);
