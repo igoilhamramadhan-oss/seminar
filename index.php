@@ -9,8 +9,8 @@ $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "";
 $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
 $filter = isset($_GET["filter"]) ? $_GET["filter"] : "semua";
 
-$kata = "%$cari%";
-$sql = "SELECT * FROM seminar WHERE judul LIKE ? ORDER BY tanggal ASC";
+$kata = "% $cari %";
+$sql = "SELECT * FROM seminar WHERE judul_seminar LIKE ? ORDER BY tanggal_seminar ASC";
 $stmt = mysqli_prepare($koneksi, $sql);
 mysqli_stmt_bind_param($stmt, "s", $kata);
 mysqli_stmt_execute($stmt);
@@ -30,7 +30,7 @@ $hasil = mysqli_stmt_get_result($stmt);
             <h1>Informasi Seminar</h1>
         </div>
         <nav>
-            <?php if (!isset($_SESSION["user_id"])) { ?>
+            <?php if (!isset($_SESSION["id_user"])) { ?>
                 <a href="login.php">Login</a>
                 <a href="registrasi.php">Daftar Akun</a>
             <?php } else { ?>
@@ -79,10 +79,10 @@ $hasil = mysqli_stmt_get_result($stmt);
             ?>
             <article>
                 <img src="img/poster_design.png" alt="Poster seminar">
-                <h2><?php echo htmlspecialchars($baris["judul"]); ?></h2>
+                <h2><?php echo htmlspecialchars($baris["judul_seminar"]); ?></h2>
                 <p><?php echo htmlspecialchars($baris["deskripsi"]); ?></p>
                 <p>Pemateri: <?php echo htmlspecialchars($baris["pemateri"]); ?></p>
-                <p>Tanggal: <?php echo htmlspecialchars($baris["tanggal"]); ?></p>
+                <p>Tanggal: <?php echo htmlspecialchars($baris["tanggal_seminar"]); ?></p>
                 <p>Waktu: <?php echo htmlspecialchars($baris["waktu"]); ?></p>
                 <p>Lokasi: <?php echo htmlspecialchars($baris["lokasi"]); ?></p>
                 <p>Sisa kuota: <?php echo htmlspecialchars($baris["kuota"]); ?></p>
