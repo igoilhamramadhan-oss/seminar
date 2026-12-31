@@ -30,7 +30,7 @@ $hasil = mysqli_stmt_get_result($stmt);
             <h1>Informasi Seminar</h1>
         </div>
         <nav>
-            <?php if (!isset($_SESSION["user_id"])) { ?>
+            <?php if (!isset($_SESSION["id_user"])) { ?>
                 <a href="login.php">Login</a>
                 <a href="registrasi.php">Daftar Akun</a>
             <?php } else { ?>
