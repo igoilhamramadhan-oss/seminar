@@ -226,3 +226,5 @@ p { margin: 8px 0; }
   background-color: #1f3864;
   color: white;
 }
+
+.logo img { height: 36px; }
