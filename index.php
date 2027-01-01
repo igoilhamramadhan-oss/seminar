@@ -22,10 +22,11 @@ $hasil = mysqli_stmt_get_result($stmt);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seminar</title>
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
     <header class="navbar">
-        <div class="logo-pnc">
+        <div class="logo">
             <img src="img/logo_pnc.png" alt="Logo Kampus">
             <h1>Informasi Seminar</h1>
         </div>
