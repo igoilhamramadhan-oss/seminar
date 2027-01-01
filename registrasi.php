@@ -10,10 +10,16 @@ if (isset($_SESSION['id_user'])) {
     }
     exit;
 }
+
+$regist_error = "";
+if (isset($_SESSION['regist_error'])) {
+    $regist_error = $_SESSION['regist_error'];
+    unset($_SESSION['regist_error']);
+}
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -28,10 +34,14 @@ if (isset($_SESSION['id_user'])) {
             <!-- logo & keterangan -->
             <div class="kepala-form">
                 <img src="img/logo_pnc.png" alt="Logo PNC" class="logo-pnc">
+                <h1>REGISTRASI AKUN</h1>
                 <p class="subjudul">Buat akun untuk mendaftar seminar</p>
             </div>
 
-            <p id="pesan-js" class="pesan-gagal" style="display: none;"></p>
+            <!-- kalo eror -->
+            <?php if ($regist_error !== "") { ?>
+                <p class="pesan-gagal"><?php echo htmlspecialchars($regist_error); ?></p>
+            <?php } ?>
 
             <!-- form -->
             <form id="form-registrasi" action="proses_registrasi.php" method="post">
@@ -63,7 +73,6 @@ if (isset($_SESSION['id_user'])) {
         </section>
     </main>
 
-    <script src="js/script.js"></script>
 </body>
 
 </html>
