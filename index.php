@@ -24,12 +24,12 @@ $hasil = mysqli_stmt_get_result($stmt);
     <title>Seminar</title>
 </head>
 <body>
-    <header>
-        <div>
+    <header class="navbar">
+        <div class="logo-pnc">
             <img src="img/logo_pnc.png" alt="Logo Kampus">
             <h1>Informasi Seminar</h1>
         </div>
-        <nav>
+        <nav class="menu">
             <?php if (!isset($_SESSION["id_user"])) { ?>
                 <a href="login.php">Login</a>
                 <a href="registrasi.php">Daftar Akun</a>
@@ -42,15 +42,15 @@ $hasil = mysqli_stmt_get_result($stmt);
                     <a href="riwayat.php">Riwayat</a>
                     <a href="profil.php">Profil</a>
                 <?php } ?>
-                <form action="logout.php" method="post">
+                <form class="inline" action="logout.php" method="post">
                     <button type="submit">Logout</button>
                 </form>
             <?php } ?>
         </nav>
     </header>
-    <main>
+    <main class="isi">
         <h1>Jadwal Seminar</h1>
-        <form action="index.php" method="get">
+        <form class="pencarian" action="index.php" method="get">
             <input type="search" name="cari" placeholder="Cari judul seminar" value="<?php echo htmlspecialchars($cari); ?>">
             <select name="filter">
                 <?php foreach ($daftar_filter as $pilihan) { ?>
@@ -63,7 +63,7 @@ $hasil = mysqli_stmt_get_result($stmt);
             </select>
             <button type="submit">Cari</button>
         </form>
-        <section>
+        <section class="card-grid">
             <?php
             $jumlah = 0;
             while ($baris = mysqli_fetch_assoc($hasil)) {
@@ -77,8 +77,8 @@ $hasil = mysqli_stmt_get_result($stmt);
                 if ($tampil) {
                     $jumlah++;
             ?>
-            <article>
-                <img src="img/poster_design.png" alt="Poster seminar">
+            <article class="card">
+                <img class="poster" src="img/poster_design.png" alt="Poster seminar">
                 <h2><?php echo htmlspecialchars($baris["judul_seminar"]); ?></h2>
                 <p><?php echo htmlspecialchars($baris["deskripsi"]); ?></p>
                 <p>Pemateri: <?php echo htmlspecialchars($baris["pemateri"]); ?></p>
@@ -86,7 +86,7 @@ $hasil = mysqli_stmt_get_result($stmt);
                 <p>Waktu: <?php echo htmlspecialchars($baris["waktu"]); ?></p>
                 <p>Lokasi: <?php echo htmlspecialchars($baris["lokasi"]); ?></p>
                 <p>Sisa kuota: <?php echo htmlspecialchars($baris["kuota"]); ?></p>
-                <p>
+                <p class="harga">
                     <?php if ($baris["harga"] == 0) { ?>
                         Gratis
                     <?php } else { ?>
@@ -96,9 +96,9 @@ $hasil = mysqli_stmt_get_result($stmt);
                 <?php if ($baris["kuota"] <= 0) { ?>
                     <button type="button" disabled>Kuota Penuh</button>
                 <?php } elseif ($role === "admin") { ?>
-                    <a href="edit_seminar.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Kelola Seminar</a>
+                    <a class="tombol-utama" href="edit_seminar.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Kelola Seminar</a>
                 <?php } else { ?>
-                    <a href="transaksi.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Daftar Seminar</a>
+                    <a class="tombol-utama" href="transaksi.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Daftar Seminar</a>
                 <?php } ?>
             </article>
             <?php }}?>
@@ -107,7 +107,7 @@ $hasil = mysqli_stmt_get_result($stmt);
             <p>Seminar tidak ditemukan.</p>
         <?php } ?>
     </main>
-    <footer>
+    <footer class="footer">
         <p>Sistem Pendaftaran Seminar</p>
     </footer>
 </body>
