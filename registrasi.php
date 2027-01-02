@@ -34,7 +34,7 @@ if (isset($_SESSION['regist_error'])) {
             <!-- logo & keterangan -->
             <div class="kepala-form">
                 <img src="img/logo_pnc.png" alt="Logo PNC" class="logo-pnc">
-                <h1>REGISTRASI AKUN</h1>
+                <h1 class="judul">REGISTRASI AKUN</h1>
                 <p class="subjudul">Buat akun untuk mendaftar seminar</p>
             </div>
 
