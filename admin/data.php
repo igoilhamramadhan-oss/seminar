@@ -20,12 +20,14 @@ $jumlah = mysqli_num_rows($hasil);
 <body>
     <main class="isi">
         <h1>Data Seminar</h1>
-        <a href="tambah_seminar.php">Tambah Seminar</a> 
+        <p>Selamat datang, <?php echo htmlspecialchars($_SESSION["nama_lengkap"] ?? "Admin"); ?>!</p>
+        <a href="tambah_seminar.php">Tambah Seminar</a> |
         <a href="transaksi_admin.php">Lihat Transaksi</a>
         <form class="inline" action="../logout.php" method="post"
             onsubmit="return confirm('Apakah Anda yakin ingin logout?');">
             <button type="submit">Logout</button>
         </form>
+        <p>
         <?php if ($status === "tambah_sukses") { ?>
             <p class="pesan-sukses">Data berhasil ditambahkan</p>
         <?php } elseif ($status === "edit_sukses") { ?>
@@ -58,9 +60,9 @@ $jumlah = mysqli_num_rows($hasil);
                 <tr>
                     <td><?php echo $no++; ?></td>
                     <td><img class="poster" src="../img/poster_design.png" alt="Poster"></td>
-                    <td><?php echo htmlspecialchars($baris["judul"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["judul_seminar"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["pemateri"]); ?></td>
-                    <td><?php echo htmlspecialchars($baris["tanggal"]); ?></td>
+                    <td><?php echo htmlspecialchars($baris["tanggal_seminar"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["waktu"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["lokasi"]); ?></td>
                     <td><?php echo htmlspecialchars($baris["kuota"]); ?></td>
@@ -84,6 +86,7 @@ $jumlah = mysqli_num_rows($hasil);
             </table>
         <?php } ?>
         <?php mysqli_free_result($hasil); ?>
+        <button><a href="tambah_seminar.php">Kembali</a></button>
     </main>
 </body>
 </html>
