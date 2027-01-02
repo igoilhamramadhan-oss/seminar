@@ -48,13 +48,13 @@ if (isset($_SESSION['login_error'])) {
             <form action="proses_login.php" method="post">
                 <!-- usn -->
                 <div class="grup-input">
-                    <label for="username">Username</label>
+                    <label for="username" class="label-input">Username</label>
                     <input type="text" name="username" id="username" class="input-teks" placeholder="Masukkan Username" maxlength="50" required autofocus>
                 </div>
 
                 <!-- pw -->
                 <div class="grup-input">
-                    <label for="password">Password</label>
+                    <label for="password" class="label-input">Password</label>
                     <input type="password" name="password" id="password" class="input-teks" placeholder="Masukkan Password" maxlength="100" required>
                 </div>
 
