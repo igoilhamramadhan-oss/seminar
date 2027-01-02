@@ -1,0 +1,114 @@
+<?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once "koneksi.php";
+
+$role = isset($_SESSION['role']) ? $_SESSION["role"] : "";
+$cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
+$filter = isset($_GET["filter"]) ? $_GET["filter"] : "semua";
+
+$kata = "%$cari%";
+$sql = "SELECT * FROM seminar WHERE judul LIKE ? ORDER BY tanggal ASC";
+$stmt = mysqli_prepare($koneksi, $sql);
+mysqli_stmt_bind_param($stmt, "s", $kata);
+mysqli_stmt_execute($stmt);
+$hasil = mysqli_stmt_get_result($stmt);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar</title>
+</head>
+<body>
+    <header>
+        <h1>Informasi Seminar</h1>
+        <div>
+            <img src="logo_pnc.png" alt="Logo Kampus"
+        </div>
+        <nav>
+            <?php if (!isset($_SESSION["user_id"])) { ?>
+                <a href="login.php">Login</a>
+                <a href="registrasi.php">Daftar Akun</a>
+            <?php } else { ?>
+                <span>Halo, <?php echo htmlspecialchars($_SESSION["nama_lengkap"]); ?></span>
+                <?php if ($role === "admin") { ?>
+                    <a href="admin/data.php">Data Seminar</a>
+                <?php } else { ?>
+                    <a href="transaksi.php">Daftar Seminar</a>
+                    <a href="riwayat.php">Riwayat</a>
+                    <a href="profil.php">Profil</a>
+                <?php } ?>
+                <form action="logout.php" method="post">
+                    <button type="submit">Logout</button>
+                </form>
+            <?php } ?>
+        </nav>
+    </header>
+    <main>
+        <h1>Jadwal Seminar</h1>
+        <form action="index.php" method="get">
+            <input type="search" name="cari" placeholder="Cari judul seminar" value="<?php echo htmlspecialchars($cari); ?>">
+            <select name="filter">
+                <?php foreach (array("semua", "gratis", "berbayar") as $pilihan) { ?>
+                    <?php if ($filter === $pilihan) { ?>
+                        <option value="<?php echo $pilihan; ?>" selected><?php echo $pilihan; ?></option>
+                    <?php } else { ?>
+                        <option value="<?php echo $pilihan; ?>"><?php echo $pilihan; ?></option>
+                    <?php } ?>
+                <?php } ?>
+            </select>
+            <button type="submit">Cari</button>
+        </form>
+        <section>
+            <?php
+            $jumlah = 0;
+            while ($baris = mysqli_fetch_assoc($hasil)) {
+                $tampil = true;
+                if ($filter === "gratis" && $baris["harga"] > 0) {
+                    $tampil = false;
+                }
+                if ($filter === "berbayar" && $baris["harga"] == 0) {
+                    $tampil = false;
+                }
+                if ($tampil) {
+                    $jumlah++;
+            ?>
+            <article>
+                <img src="poster_design.png" alt="Poster seminar">
+                <h2><?php echo htmlspecialchars($baris["judul"]); ?></h2>
+                <p><?php echo htmlspecialchars($baris["deskripsi"]); ?></p>
+                <p>Pemateri: <?php echo htmlspecialchars($baris["pemateri"]); ?></p>
+                <p>Tanggal: <?php echo htmlspecialchars($baris["tanggal"]); ?></p>
+                <p>Waktu: <?php echo htmlspecialchars($baris["waktu"]); ?></p>
+                <p>Lokasi: <?php echo htmlspecialchars($baris["lokasi"]); ?></p>
+                <p>Sisa kuota: <?php echo htmlspecialchars($baris["kuota"]); ?></p>
+                <p>
+                    <?php if ($baris["harga"] == 0) { ?>
+                        Gratis
+                    <?php } else { ?>
+                        Rp <?php echo htmlspecialchars($baris["harga"]); ?>
+                    <?php } ?>
+                </p>
+                <?php if ($baris["kuota"] <= 0) { ?>
+                    <button type="button" disabled>Kuota Penuh</button>
+                <?php } elseif ($role === "admin") { ?>
+                    <a href="edit_seminar.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Kelola Seminar</a>
+                <?php } else { ?>
+                    <a href="transaksi.php?id=<?php echo (int) $baris["id_seminar"]; ?>">Daftar Seminar</a>
+                <?php } ?>
+            </article>
+            <?php }}?>
+        </section>
+        <?php if ($jumlah === 0) { ?>
+            <p>Seminar tidak ditemukan.</p>
+        <?php } ?>
+    </main>
+    <footer>
+        <p>Sistem Pendaftaran Seminar</p>
+    </footer>
+</body>
+</html>
