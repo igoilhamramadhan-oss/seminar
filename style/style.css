@@ -12,20 +12,9 @@ body {
   line-height: 1.6;
 }
 
-<<<<<<< Updated upstream
-a {
-  color: #1f3864;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-=======
 .isi { padding: 24px 32px; }
 h1 { color: #1f3864; margin-bottom: 16px; }
 p { margin: 8px 0; }
->>>>>>> Stashed changes
 
 .isi { padding: 24px 32px; }
 h1 { color: #1f3864; margin-bottom: 16px; }
@@ -142,16 +131,6 @@ p { margin: 8px 0; }
 }
 
 /* pesan */
-.pesan-sukses {
-  background-color: #e6f4ea;
-  color: #1e7e34;
-  border: 1px solid #b7dfc1;
-  padding: 12px 14px;
-  border-radius: 6px;
-  margin-bottom: 16px;
-  font-size: 14px;
-}
-
 .pesan-gagal {
   background-color: #fdecea;
   border: 5px solid #c0392b;
@@ -163,8 +142,16 @@ p { margin: 8px 0; }
 
 /* responsif */
 @media (max-width: 480px) {
+  .halaman-tengah {
+    padding: 20px 12px;
+  }
+
   .kotak-form {
-    padding: 22px 18px;
+    padding: 16px;
+  }
+
+  .judul {
+    font-size: 20px;
   }
 }
 
