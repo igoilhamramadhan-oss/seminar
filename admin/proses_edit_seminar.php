@@ -55,7 +55,7 @@ if (!in_array($gambar, $daftar_poster, true)) {
 
 if (empty($errors)) {
     require_once "../config/koneksi.php";
-    $sql = "UPDATE seminar SET judul = ?, deskripsi = ?, pemateri = ?, tanggal = ?, waktu = ?, lokasi = ?, kuota = ?, harga = ?, gambar = ? WHERE id_seminar = ?";
+    $sql = "UPDATE seminar SET judul_seminar = ?, deskripsi = ?, pemateri = ?, tanggal_seminar = ?, waktu = ?, lokasi = ?, kuota = ?, harga = ?, gambar = ? WHERE id_seminar = ?";
     $stmt = mysqli_prepare($koneksi, $sql);
     mysqli_stmt_bind_param($stmt, "ssssssiisi", $judul, $deskripsi, $pemateri, $tanggal, $waktu, $lokasi, $kuota, $harga, $gambar, $id_seminar);
     if (mysqli_stmt_execute($stmt)) {

@@ -46,30 +46,41 @@ if (!$data) {
     </header>
     <main class="isi">
         <h1>Edit Seminar</h1>
-        <form action="proses_edit_seminar.php" method="post">
-            <input type="hidden" name="id_seminar" value="<?php echo (int) $data["id_seminar"]; ?>">
-            <label for="judul">Judul</label>
-            <input type="text" id="judul" name="judul" value="<?php echo htmlspecialchars($data["judul"]); ?>" required>
-            <label for="deskripsi">Deskripsi</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" required></textarea>
-            <label for="pemateri">Pemateri</label>
-            <input type="text" id="pemateri" name="pemateri" required>
-            <label for="tanggal">Tanggal</label>
-            <input type="date" id="tanggal" name="tanggal" required>
-            <label for="waktu">Waktu</label>
-            <input type="time" id="waktu" name="waktu" required>
-            <label for="lokasi">Lokasi</label>
-            <input type="text" id="lokasi" name="lokasi" required>
-            <label for="kuota">Kuota</label>
-            <input type="number" id="kuota" name="kuota" min="0" required>
-            <label for="harga">Harga (isi 0 jika gratis)</label>
-            <input type="number" id="harga" name="harga" required>
-            <label for="gambar">Poster</label>
-            <select id="gambar" name="gambar">
-                <option value="poster_design.png">poster design</option>
-                <option value="poster_mobile.jpg">poster mobile</option>
-                <option value="poster_web.jpg">poster web</option>
-            </select>
+            <form action="proses_edit_seminar.php" method="post">
+                <input type="hidden" name="id_seminar" value="<?php echo (int) $data["id_seminar"]; ?>">
+                <label for="judul">Judul</label><br>
+                <input type="text" id="judul" name="judul" value="<?php echo htmlspecialchars($data["judul_seminar"]); ?>" required>
+                <br>
+                <label for="deskripsi">Deskripsi</label><br>
+                <textarea id="deskripsi" name="deskripsi" rows="4" required><?php echo htmlspecialchars($data["deskripsi"]); ?></textarea>
+                <br>
+                <label for="pemateri">Pemateri</label><br>
+                <input type="text" id="pemateri" name="pemateri" value="<?php echo htmlspecialchars($data["pemateri"]); ?>" required>
+                <br>
+                <label for="tanggal">Tanggal</label><br>
+                <input type="date" id="tanggal" name="tanggal" value="<?php echo htmlspecialchars($data["tanggal_seminar"]); ?>" required>
+                <br>
+                <label for="waktu">Waktu</label><br>
+                <input type="time" id="waktu" name="waktu" value="<?php echo htmlspecialchars($data["waktu"]); ?>" required>
+                <br>
+                <label for="lokasi">Lokasi</label><br>
+                <input type="text" id="lokasi" name="lokasi" value="<?php echo htmlspecialchars($data["lokasi"]); ?>" required>
+                <br>
+                <label for="kuota">Kuota</label><br>
+                <input type="number" id="kuota" name="kuota" min="0" value="<?php echo htmlspecialchars($data["kuota"]); ?>" required>
+                <br>
+                <label for="harga">Harga (isi 0 jika gratis)</label><br>
+                <input type="number" id="harga" name="harga" min="0" value="<?php echo htmlspecialchars($data["harga"]); ?>" required>
+                <br>
+                <label for="gambar">Poster</label><br>
+                <select id="gambar" name="gambar">
+                    <option value="poster_design.png"
+                    <?php if ($data["gambar"] === "poster_design.png") { echo "selected"; } ?>>poster design</option>
+                    <option value="poster_mobile.jpg"
+                    <?php if ($data["gambar"] === "poster_mobile.jpg") { echo "selected"; } ?>>poster mobile</option>
+                    <option value="poster_web.jpg"
+                    <?php if ($data["gambar"] === "poster_web.jpg") { echo "selected"; } ?>>poster web</option>
+                </select><br><br>
             <button type="submit">Simpan</button>
         </form>
         <p><a href="data.php">Kembali ke daftar</a></p>
